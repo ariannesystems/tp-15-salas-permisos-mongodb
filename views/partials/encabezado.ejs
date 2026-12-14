@@ -1,0 +1,45 @@
+<header class="encabezado">
+  <div class="encabezado__contenido">
+    <a class="marca" href="/">
+      <img src="/img/reservas.svg" alt="Logo" class="marca__logo" />
+      <span class="marca__titulo"
+        >Reservas de <span class="marca__acento">Salas de Estudio</span></span
+      >
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <ul>
+        <li>
+            <a href="/reservas">Reservas</a>
+        </li>
+
+        <li>
+            <% if (usuario) { %>
+              <a href="/reservas/nueva">Agregar reservas</a>
+            <% } %>
+        </li>
+
+        <li>
+          <div style="display: flex; flex-direction: column; align-items: center;">
+            <% if (usuario) { %>      
+              <span style="font-weight: bold;">Sesión: <%= usuario.email %></span>
+
+              <form action="/auth/salir" method="post">        
+                <button class="boton-sesion" type="submit">Cerrar sesión</button>      
+              </form>
+          </div>
+        </li>  
+        
+           <% } else { %>      
+        <li>
+            <a href="/auth/registro">Crear cuenta</a>
+        </li>
+          
+        <li>
+              <a href="/auth/login">Iniciar sesión</a>    
+        </li>
+          
+          <% } %>
+      </ul>
+    </nav>
+  </div>
+</header>

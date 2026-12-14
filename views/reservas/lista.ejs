@@ -1,0 +1,99 @@
+<section class="contenedor-principal contenedor-principal--ancho">
+
+    <!-- 1. Encabezado: título a la izquierda, botón a la derecha -->
+    <header class="contenedor-principal__encabezado">
+        <h1 class="contenedor-principal__titulo"><%= titulo %></h1>
+        <div class="contenedor-principal__acciones">
+            <% if (usuario) { %>
+                <a class="boton" href="/reservas/nueva">Agregar reservas</a>
+            <% } %>
+        </div>
+    </header>
+
+    <hr class="separador separador--acento">
+
+    <!-- 2. Contenido -->
+    <div class="contenedor-principal__contenido">
+
+        <form class="formulario formulario--linea" action="/reservas" method="get" aria-label="Consultar reservas">
+            <div class="campo">
+                <label for="q">Buscar por estudiante</label>
+                <input id="q" name="q" value="<%= criterios.q %>" maxlength="60">
+            </div>
+
+            <div class="campo">
+                <label for="sala">Salas</label>
+                <input id="sala" name="sala" value="<%= criterios.sala %>" maxlength="80" list="opciones-filtro">
+                <datalist id="opciones-filtro">
+                    <option value="Sala Norte"></option>
+                    <option value="Sala Sur"></option>
+                    <option value="Sala Multimedia"></option>
+                </datalist>
+            </div>
+
+            <div class="campo campo--ancho">
+                <label for="orden">Ordenar por</label>
+                <select id="orden" name="orden">
+                    <option value="estudiante" <%= criterios.orden === "estudiante" ? "selected" : "" %>>Estudiante</option>
+                    <option value="personas-asc" <%= criterios.orden === "personas-asc" ? "selected" : "" %>>Cantidad de personas de menor a mayor</option>
+                    <option value="personas-desc" <%= criterios.orden === "personas-desc" ? "selected" : "" %>>Cantidad de personas de mayor a menor</option>
+                </select>
+            </div>
+
+            <div class="formulario__acciones">
+                <button class="boton" type="submit">Buscar</button>
+                <a class="boton boton--claro" href="/reservas">Limpiar criterios</a>
+            </div>
+        </form>
+
+        <p>Total de coincidencias: <strong><%= resultado.total %></strong></p>
+
+        <% if (reservas.length === 0) { %>
+            <% if (resultado.total === 0) { %>
+                <p>No hay coincidencias para estos criterios.</p>
+            <% } else { %>
+                <p>Esta página no tiene resultados. La consulta sí tiene coincidencias.</p>
+                <p><a class="boton boton--claro" href="<%= enlacePagina(1) %>">Volver a la primera página</a></p>
+            <% } %>
+        <% } else { %>
+            <div class="grid-detalle">
+                <% reservas.forEach((reserva) => { %>
+                    <article class="tarjeta-detalle">
+                        <div class="contenedor-foto">
+                            <img src="/img/reservas.svg" alt="">
+                        </div>
+                        <div class="info-tarjeta">
+                            <h2 class="etiqueta"><%= reserva.estudiante %></h2>
+                            <p>Email: <%= reserva.email %></p>
+                            <p>Sala: <%= reserva.sala %></p>
+                            <p>Fecha: <%= reserva.fecha.split("-").reverse().join("/") %></p>
+                            <p>Personas: <%= reserva.personas %></p>
+                        </div>
+                        <a class="tarjeta-detalle__enlace" href="/reservas/<%= reserva.id %>">Ver detalle</a>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- 3. Controles: paginación -->
+    <% if (resultado.paginas > 0 && resultado.pagina <= resultado.paginas) { %>
+        <hr class="separador">
+        <nav class="contenedor-principal__controles paginacion" aria-label="Páginas de resultados">
+            <% if (resultado.pagina > 1) { %>
+                <a class="boton boton--claro" href="<%= enlacePagina(resultado.pagina - 1) %>">Anterior</a>
+            <% } else { %>
+                <span class="boton boton--claro" aria-disabled="true">Anterior</span>
+            <% } %>
+
+            <p class="paginacion__info">Página <%= resultado.pagina %> de <%= resultado.paginas %></p>
+
+            <% if (resultado.pagina < resultado.paginas) { %>
+                <a class="boton" href="<%= enlacePagina(resultado.pagina + 1) %>">Siguiente</a>
+            <% } else { %>
+                <span class="boton" aria-disabled="true">Siguiente</span>
+            <% } %>
+        </nav>
+    <% } %>
+
+</section>

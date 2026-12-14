@@ -1,0 +1,39 @@
+<section class="contenedor-principal contenedor-principal--angosto">
+
+    <!-- 1. Encabezado -->
+    <header class="contenedor-principal__encabezado">
+        <h1 class="contenedor-principal__titulo">Cambiar estado</h1>
+    </header>
+
+    <hr class="separador separador--acento">
+
+    <!-- 2. Contenido -->
+    <div class="contenedor-principal__contenido">
+
+        <% if (error) { %>
+            <p class="mensaje-error" role="alert"><%= error %></p>
+        <% } %>
+
+        <p>Se modifica solo el estado. Los demás datos se conservan.</p>
+
+        <form id="formulario-estado" class="formulario" action="/reservas/<%= id %>/estado" method="post">
+            <div class="campo">
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado" required>
+                    <option value="" <%= !["pendiente", "confirmada"].includes(valores.estado) ? "selected" : "" %>>Elegí una opción</option>
+                    <option value="pendiente" <%= valores.estado === "pendiente" ? "selected" : "" %>>Pendiente</option>
+                    <option value="confirmada" <%= valores.estado === "confirmada" ? "selected" : "" %>>Confirmada</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <hr class="separador">
+
+    <!-- 3. Controles -->
+    <div class="contenedor-principal__controles">
+        <button class="boton" type="submit" form="formulario-estado">Guardar estado</button>
+        <a class="boton boton--claro" href="/reservas/<%= id %>">Cancelar y volver al detalle</a>
+    </div>
+
+</section>

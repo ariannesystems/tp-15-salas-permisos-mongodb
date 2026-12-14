@@ -1,0 +1,32 @@
+<section class="contenedor-principal contenedor-principal--angosto contenedor-principal--centrado">
+     <!-- 1. Título de encabezado -->
+    <header class="contenedor-principal__encabezado">
+      <h1 class="contenedor-principal__titulo">Iniciar sesión</h1>
+    </header>
+
+    <hr class="separador--acento" />
+
+    <!-- 2. Contenido -->
+    <div class="contenedor-principal__contenido">
+        <% if (error) { %>
+            <p class="mensaje-error" role="alert"><%= error %></p>
+        <% } %>
+
+        <form class="formulario" action="/auth/login" method="post">  
+            <div class="campo">
+                <label for="email">Email</label>  
+                <input id="email" name="email" type="email" required maxlength="254" autocomplete="username" value="<%= email %>">
+            </div>    
+            <div class="campo">
+                <label for="clave">Contraseña</label>  
+                <input id="clave" name="clave" type="password" required minlength="12" autocomplete="current-password">
+            </div>
+
+            <p>Usá al menos 12 caracteres. El servidor admite hasta 72 bytes; algunos caracteres ocupan más de un byte.</p>
+            <hr class="separador">
+            <button class="boton" type="submit">Ingresar</button> 
+        </form>
+    </div>
+
+    <a class="tarjeta-detalle__enlace" href="/auth/registro">Crear una cuenta</a>
+</section>

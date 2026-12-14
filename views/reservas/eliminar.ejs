@@ -1,0 +1,48 @@
+<section class="contenedor-principal contenedor-principal--angosto">
+
+    <!-- 1. Encabezado -->
+    <header class="contenedor-principal__encabezado">
+        <h1 class="contenedor-principal__titulo">Confirmar eliminación</h1>
+    </header>
+
+    <hr class="separador separador--acento">
+
+    <!-- 2. Contenido -->
+    <div class="contenedor-principal__contenido">
+
+        <% if (error) { %>
+            <p class="mensaje-error" role="alert"><%= error %></p>
+        <% } %>
+
+        <p>Vas a eliminar este registro de forma permanente:</p>
+
+        <dl class="datos">
+            <dt>Estudiante:</dt>
+            <dd><%= reserva.estudiante %></dd>
+
+            <dt>Sala:</dt>
+            <dd><%= reserva.sala %></dd>
+
+            <dt>Fecha:</dt>
+            <dd><%= reserva.fecha.split("-").reverse().join("/") %></dd>
+
+            <dt>Turno:</dt>
+            <dd><%= reserva.turno %></dd>
+
+            <dt>ID:</dt>
+            <dd><%= reserva.id %></dd>
+        </dl>
+
+        <p class="mensaje-error">Esta acción no se puede deshacer desde la aplicación.</p>
+    </div>
+
+    <hr class="separador">
+
+    <!-- 3. Controles: el propio formulario es el bloque de botones -->
+    <form class="contenedor-principal__controles" action="/reservas/<%= reserva.id %>/eliminar" method="post">
+        <input type="hidden" name="confirmar" value="si">
+        <button class="boton" type="submit">Confirmar eliminación</button>
+        <a class="boton boton--claro" href="/reservas/<%= reserva.id %>">Cancelar y conservar</a>
+    </form>
+
+</section>
