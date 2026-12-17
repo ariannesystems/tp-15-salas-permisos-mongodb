@@ -3,6 +3,17 @@ function crearManejadorErrores({ vistaFormulario, tituloFormulario }) {
     if (res.headersSent) {
       return next(error);
     }
+
+    if ([401, 403, 404].includes(error.estadoPermiso)) {
+      if (req.path.startsWith("/api/")) {
+        return res.status(error.estadoPermiso).json({ error: error.message });
+      }
+      return res.status(error.estadoPermiso).render("no-encontrado", {
+        titulo: "Acción no disponible",
+        mensaje: error.message,
+      });
+    }
+
     const esValidacion = error.name === "ValidationError";
     const esEntrada =
       esValidacion ||

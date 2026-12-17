@@ -4,6 +4,7 @@ const { Reserva } = require("../modelos/reservas");
 function representarReserva(documento) {
   return {
     id: documento._id.toString(),
+    propietario: documento.propietario?.toString() ?? null,
     estudiante: documento.estudiante,
     email: documento.email,
     sala: documento.sala,
@@ -33,6 +34,29 @@ function comprobarId(id) {
 }
 
 function crearServicioReservasMongo() {
+  async function comprobarPropiedad(id, usuarioId) {
+    comprobarId(id);
+    if (!mongoose.isObjectIdOrHexString(usuarioId)) {
+      const error = new Error("Iniciá sesión para continuar.");
+      error.estadoPermiso = 401;
+      throw error;
+    }
+    const documento = await Reserva.findById(id).lean();
+    if (!documento) {
+      const error = new Error("El registro no existe.");
+      error.estadoPermiso = 404;
+      throw error;
+    }
+    if (documento.propietario?.toString() !== usuarioId) {
+      const error = new Error(
+        "Solo la cuenta creadora puede realizar esta acción.",
+      );
+      error.estadoPermiso = 403;
+      throw error;
+    }
+    return documento;
+  }
+
   async function listar() {
     const documentos = await Reserva.find({}).lean();
     return documentos.map(representarReserva);
@@ -44,8 +68,10 @@ function crearServicioReservasMongo() {
     return documento ? representarReserva(documento) : null;
   }
 
-  async function crear(datos) {
+  async function crear(datos, usuarioId) {
+    comprobarId(usuarioId);
     const documento = await Reserva.create({
+      propietario: usuarioId,
       estudiante: datos.estudiante,
       email: datos.email,
       sala: datos.sala,
@@ -57,9 +83,10 @@ function crearServicioReservasMongo() {
     return representarReserva(documento);
   }
 
-  async function reemplazar(id, datos) {
-    comprobarId(id);
+  async function reemplazar(id, datos, usuarioId) {
+    await comprobarPropiedad(id, usuarioId);
     const reemplazo = {
+      propietario: usuarioId,
       estudiante: datos.estudiante,
       email: datos.email,
       sala: datos.sala,
@@ -68,16 +95,20 @@ function crearServicioReservasMongo() {
       personas: datos.personas,
       estado: datos.estado,
     };
-    const documento = await Reserva.findOneAndReplace({ _id: id }, reemplazo, {
-      runValidators: true,
-      returnDocument: "after",
-      upsert: false,
-    });
+    const documento = await Reserva.findOneAndReplace(
+      { _id: id, propietario: usuarioId },
+      reemplazo,
+      {
+        runValidators: true,
+        returnDocument: "after",
+        upsert: false,
+      },
+    );
     return documento ? representarReserva(documento) : null;
   }
 
-  async function actualizar(id, datos) {
-    comprobarId(id);
+  async function actualizar(id, datos, usuarioId) {
+    await comprobarPropiedad(id, usuarioId);
     const cambios = {};
     for (const campo of ["personas", "estado"]) {
       if (Object.hasOwn(datos, campo)) cambios[campo] = datos[campo];
@@ -90,16 +121,19 @@ function crearServicioReservasMongo() {
     }
 
     const documento = await Reserva.findOneAndUpdate(
-      { _id: id },
+      { _id: id, propietario: usuarioId },
       { $set: cambios },
       { runValidators: true, returnDocument: "after", upsert: false },
     );
     return documento ? representarReserva(documento) : null;
   }
 
-  async function eliminar(id) {
-    comprobarId(id);
-    const resultado = await Reserva.deleteOne({ _id: id });
+  async function eliminar(id, usuarioId) {
+    await comprobarPropiedad(id, usuarioId);
+    const resultado = await Reserva.deleteOne({
+      _id: id,
+      propietario: usuarioId,
+    });
     return resultado.deletedCount === 1;
   }
 
@@ -151,6 +185,7 @@ function crearServicioReservasMongo() {
   }
 
   return {
+    comprobarPropiedad,
     listar,
     obtenerPorId,
     crear,

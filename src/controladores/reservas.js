@@ -53,11 +53,12 @@ function crearControladorReservas(servicio) {
   }
 
   async function crear(req, res) {
-    await servicio.crear(req.reservaValidada);
+    await servicio.crear(req.reservaValidada, req.session.usuario.id);
     res.redirect("/reservas");
   }
 
   async function mostrarEdicion(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -74,6 +75,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function guardarEdicion(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -140,7 +142,11 @@ function crearControladorReservas(servicio) {
       estado: valores.estado.trim(),
     };
 
-    const actualizado = await servicio.reemplazar(reserva.id, reemplazo);
+    const actualizado = await servicio.reemplazar(
+      reserva.id,
+      reemplazo,
+      req.session.usuario.id,
+    );
     if (!actualizado) {
       return res.status(404).render("no-encontrado", {
         titulo: "Reserva no encontrada",
@@ -151,6 +157,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function mostrarCambioParcial(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -167,6 +174,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function guardarCambioParcial(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -201,6 +209,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function mostrarEliminacion(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -216,6 +225,7 @@ function crearControladorReservas(servicio) {
   }
 
   async function eliminarWeb(req, res) {
+    await servicio.comprobarPropiedad(req.params.id, req.session.usuario.id);
     const reserva = await servicio.obtenerPorId(req.params.id);
     if (!reserva) {
       return res.status(404).render("no-encontrado", {
@@ -231,7 +241,10 @@ function crearControladorReservas(servicio) {
         reserva,
       });
     }
-    const eliminado = await servicio.eliminar(reserva.id);
+    const eliminado = await servicio.eliminar(
+      reserva.id,
+      req.session.usuario.id,
+    );
     if (!eliminado) {
       return res.status(404).render("no-encontrado", {
         titulo: "Recurso no encontrado",
@@ -281,12 +294,18 @@ function crearControladorReservas(servicio) {
   }
 
   async function crearApi(req, res) {
-    const reserva = await servicio.crear(req.reservaValidada);
+    const reserva = await servicio.crear(
+      req.reservaValidada,
+      req.session.usuario.id,
+    );
     res.location(`/api/reservas/${reserva.id}`).status(201).json(reserva);
   }
 
   async function eliminarApi(req, res) {
-    const eliminado = await servicio.eliminar(req.params.id);
+    const eliminado = await servicio.eliminar(
+      req.params.id,
+      req.session.usuario.id,
+    );
     if (!eliminado) {
       return res.status(404).json({ error: "Recurso no encontrado." });
     }
@@ -297,6 +316,7 @@ function crearControladorReservas(servicio) {
     const reserva = await servicio.reemplazar(
       req.params.id,
       req.cambiosValidos,
+      req.session.usuario.id,
     );
     if (!reserva) {
       return res.status(404).json({ error: "Recurso no encontrado." });
@@ -308,6 +328,7 @@ function crearControladorReservas(servicio) {
     const reserva = await servicio.actualizar(
       req.params.id,
       req.cambiosValidos,
+      req.session.usuario.id,
     );
     if (!reserva) {
       return res.status(404).json({ error: "Recurso no encontrado." });
