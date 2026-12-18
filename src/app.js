@@ -1,3 +1,4 @@
+const helmet = require("helmet");
 const { protegerFormularios } = require("./middleware/csrf");
 const express = require("express");
 const expressLayouts = require("express-ejs-layouts");
@@ -17,10 +18,22 @@ const { crearSesion, compartirUsuario } = require("./config/sesion");
 function crearApp({ servicioReservas, formatoRegistro }) {
   const app = express();
   app.locals.usuario = null;
+  app.locals.csrfToken = "";
   const controlador = crearControladorReservas(servicioReservas);
   app.set("view engine", "ejs");
   app.set("views", path.join(__dirname, "..", "views"));
   app.set("layout", "layouts/main");
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        directives: {
+          "upgrade-insecure-requests":
+            process.env.NODE_ENV === "production" ? [] : null,
+        },
+      },
+      strictTransportSecurity: process.env.NODE_ENV === "production",
+    }),
+  );
   app.use(morgan(formatoRegistro));
   app.use(crearIdentificadorSolicitud());
   app.use(medirDuracion);

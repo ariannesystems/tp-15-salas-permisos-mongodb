@@ -183,7 +183,7 @@ function crearServicioReservasMongo() {
     };
   }
 
-  async function consultar(sala, orden = "estudiante", pagina = 1, limite = 2) {
+  async function consultar(sala, orden = "estudiante") {
     const filtro = {};
     if (sala !== undefined) {
       filtro.sala = sala.trim();
