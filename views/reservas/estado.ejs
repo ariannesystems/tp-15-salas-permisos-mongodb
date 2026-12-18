@@ -17,6 +17,8 @@
         <p>Se modifica solo el estado. Los demás datos se conservan.</p>
 
         <form id="formulario-estado" class="formulario" action="/reservas/<%= id %>/estado" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            
             <div class="campo">
                 <label for="estado">Estado</label>
                 <select id="estado" name="estado" required>

@@ -5,6 +5,21 @@ function crearControladorReservas(servicio) {
   const TURNOS = ["Mañana", "Tarde", "Noche"];
   const ESTADOS = ["pendiente", "confirmada"];
 
+  async function mostrarAutor(req, res) {
+    const autor = await servicio.obtenerAutor(
+      req.params.id,
+      req.session.usuario.id,
+    );
+    res.render("reservas/autor", { titulo: "Cuenta creadora", autor });
+  }
+  async function autorApi(req, res) {
+    const autor = await servicio.obtenerAutor(
+      req.params.id,
+      req.session.usuario.id,
+    );
+    res.json({ autor });
+  }
+
   async function listar(req, res) {
     const criterios = leerCriterios(req.query);
     const resultado = await servicio.buscar(criterios);
@@ -337,6 +352,8 @@ function crearControladorReservas(servicio) {
   }
 
   return {
+    mostrarAutor,
+    autorApi,
     listar,
     consultarApi,
     mostrarFormulario,

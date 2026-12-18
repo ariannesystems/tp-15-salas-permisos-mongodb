@@ -1,0 +1,25 @@
+<section class="contenedor-principal">
+  <!-- 1. Encabezado: el título es el nombre del estudiante -->
+  <header class="contenedor-principal__encabezado">
+    <h1 class="contenedor-principal__titulo">Cuenta creadora</h1>
+  </header>
+
+  <hr class="separador separador--acento" />
+
+  <!-- 2. Contenido: logo + datos -->
+  <div class="contenedor-principal__contenido">
+        <% if (autor) { %> 
+            <p>Este registro está relacionado con tu cuenta: <%= autor.email %>.</p>  
+            <p>Identificador de la cuenta: <%= autor.id %></p> 
+        <% } else { %>  
+            <p>El registro o la cuenta relacionada ya no están disponibles.</p> 
+        <% } %>
+  </div>
+
+  <hr class="separador" />
+
+  <!-- 3. Controles -->
+  <div class="contenedor-principal__controles">
+    <a class="boton boton--claro" href="/reservas">Volver al listado</a>
+  </div>
+</section>

@@ -23,7 +23,8 @@
             <% if (usuario) { %>      
               <span style="font-weight: bold;">Sesión: <%= usuario.email %></span>
 
-              <form action="/auth/salir" method="post">        
+              <form action="/auth/salir" method="post">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <button class="boton-sesion" type="submit">Cerrar sesión</button>      
               </form>
           </div>

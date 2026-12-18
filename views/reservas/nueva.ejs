@@ -15,7 +15,8 @@
         <% } %>
 
         <form id="formulario-reserva" class="formulario" action="/reservas" method="post">
-
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            
             <div class="campo">
                 <label for="estudiante">Estudiante</label>
                 <input id="estudiante" name="estudiante" value="<%= valores.estudiante ?? '' %>">

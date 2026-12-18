@@ -8,6 +8,7 @@ const {
 function crearRouterReservas(controladorReservas) {
   const router = express.Router();
 
+  router.get("/:id/autor", exigirSesion, controladorReservas.mostrarAutor);
   router.use(prepararAreaReservas);
   router.get("/", controladorReservas.listar);
   router.get("/nueva", exigirSesion, controladorReservas.mostrarFormulario);

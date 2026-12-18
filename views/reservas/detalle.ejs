@@ -37,11 +37,11 @@
 
   <!-- 3. Controles -->
   <div class="contenedor-principal__controles">
-    <% if (usuario) { %>
+    <% if (usuario && usuario.id === reserva.propietario) { %>
+      <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/autor">Ver cuenta creadora</a>
       <a class="boton" href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
       <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
-      <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/eliminar"
-        >Eliminar reserva</a>
+      <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/eliminar">Eliminar reserva</a>
    <% } %>
 
       <a class="boton boton--claro" href="/reservas">Volver a la lista</a>

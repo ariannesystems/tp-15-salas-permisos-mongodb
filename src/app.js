@@ -1,3 +1,4 @@
+const { protegerFormularios } = require("./middleware/csrf");
 const express = require("express");
 const expressLayouts = require("express-ejs-layouts");
 const morgan = require("morgan");
@@ -31,6 +32,7 @@ function crearApp({ servicioReservas, formatoRegistro }) {
   //configuracion y creaar sesion de usuario
   app.use(crearSesion());
   app.use(compartirUsuario);
+  app.use(protegerFormularios);
 
   //Rutas de autenticacion de usuarios
   app.use("/auth", crearRouterAuth());

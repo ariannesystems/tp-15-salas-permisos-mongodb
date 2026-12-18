@@ -40,6 +40,8 @@
 
     <!-- 3. Controles: el propio formulario es el bloque de botones -->
     <form class="contenedor-principal__controles" action="/reservas/<%= reserva.id %>/eliminar" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        
         <input type="hidden" name="confirmar" value="si">
         <button class="boton" type="submit">Confirmar eliminación</button>
         <a class="boton boton--claro" href="/reservas/<%= reserva.id %>">Cancelar y conservar</a>
