@@ -280,28 +280,28 @@ Si se conserva una base con reservas creadas antes de este trabajo (sin `propiet
 
 Completar la columna **Obtenido** con lo que realmente observaste.
 
-| Caso                                                        | Interfaz       | Esperado                                                     | Obtenido  |
-| ----------------------------------------------------------- | -------------- | ------------------------------------------------------------ | --------- |
-| Visita pública: consulta con texto, filtro, orden y páginas | API            | `200`                                                        | COMPLETAR |
-| Visita pública: listado y búsqueda sin login                | Web            | Funciona sin login                                           | COMPLETAR |
-| Sin sesión, token válido, escritura                         | API            | `401`                                                        | COMPLETAR |
-| Sin sesión, token válido, escritura                         | Web            | Redirección al login                                         | COMPLETAR |
-| Dueño + token válido: alta                                  | API            | `201`                                                        | COMPLETAR |
-| Dueño + token válido: PUT / PATCH                           | API            | `200` / `200`                                                | COMPLETAR |
-| Dueño + token válido: DELETE                                | API            | `204`                                                        | COMPLETAR |
-| Dueño + token válido: alta, edición, cambio, eliminación    | Web            | Operaciones permitidas                                       | COMPLETAR |
-| Otra cuenta + token válido: PUT / PATCH / DELETE ajenos     | API            | `403`, datos sin cambios                                     | COMPLETAR |
-| Otra cuenta: acciones, URL directa y POST ajenos            | Web            | Sin acciones visibles; URL directa y POST: `403`             | COMPLETAR |
-| Token ausente, incorrecto o de otra sesión                  | API            | `403`                                                        | COMPLETAR |
-| Token ausente, incorrecto o de otra sesión                  | Web            | Envío `403`; recargar formulario                             | COMPLETAR |
-| Registro sin propietario (antiguo)                          | API            | Lectura sí; escritura `403`                                  | COMPLETAR |
-| Registro sin propietario (antiguo)                          | Web            | Consultable sin acciones propias                             | COMPLETAR |
-| Lectura privada de la cuenta creadora                       | API            | `200` sin hash (dueño)                                       | COMPLETAR |
-| Lectura privada de la cuenta creadora                       | Web            | Página privada (dueño)                                       | COMPLETAR |
-| Cinco fallos de login                                       | API / Web      | `401` en cada fallo                                          | COMPLETAR |
-| Sexto fallo de login en la ventana                          | API / Web      | `429` con `Retry-After` en ambas entradas                    | COMPLETAR |
-| Cabeceras Helmet presentes                                  | Respuesta HTTP | `Content-Security-Policy`, `X-Content-Type-Options: nosniff` | COMPLETAR |
-| CSS, scripts locales y formularios                          | Web            | Siguen funcionando                                           | COMPLETAR |
+| Caso                                                        | Interfaz       | Esperado                                                     | Obtenido |
+| ----------------------------------------------------------- | -------------- | ------------------------------------------------------------ | -------- |
+| Visita pública: consulta con texto, filtro, orden y páginas | API            | `200`                                                        |          |
+| Visita pública: listado y búsqueda sin login                | Web            | Funciona sin login                                           |          |
+| Sin sesión, token válido, escritura                         | API            | `401`                                                        |          |
+| Sin sesión, token válido, escritura                         | Web            | Redirección al login                                         |          |
+| Dueño + token válido: alta                                  | API            | `201`                                                        |          |
+| Dueño + token válido: PUT / PATCH                           | API            | `200` / `200`                                                |          |
+| Dueño + token válido: DELETE                                | API            | `204`                                                        |          |
+| Dueño + token válido: alta, edición, cambio, eliminación    | Web            | Operaciones permitidas                                       |          |
+| Otra cuenta + token válido: PUT / PATCH / DELETE ajenos     | API            | `403`, datos sin cambios                                     |          |
+| Otra cuenta: acciones, URL directa y POST ajenos            | Web            | Sin acciones visibles; URL directa y POST: `403`             |          |
+| Token ausente, incorrecto o de otra sesión                  | API            | `403`                                                        |          |
+| Token ausente, incorrecto o de otra sesión                  | Web            | Envío `403`; recargar formulario                             |          |
+| Registro sin propietario (antiguo)                          | API            | Lectura sí; escritura `403`                                  |          |
+| Registro sin propietario (antiguo)                          | Web            | Consultable sin acciones propias                             |          |
+| Lectura privada de la cuenta creadora                       | API            | `200` sin hash (dueño)                                       |          |
+| Lectura privada de la cuenta creadora                       | Web            | Página privada (dueño)                                       |          |
+| Cinco fallos de login                                       | API / Web      | `401` en cada fallo                                          |          |
+| Sexto fallo de login en la ventana                          | API / Web      | `429` con `Retry-After` en ambas entradas                    |          |
+| Cabeceras Helmet presentes                                  | Respuesta HTTP | `Content-Security-Policy`, `X-Content-Type-Options: nosniff` |          |
+| CSS, scripts locales y formularios                          | Web            | Siguen funcionando                                           |          |
 
 ---
 
@@ -309,19 +309,19 @@ Completar la columna **Obtenido** con lo que realmente observaste.
 
 Para cada prueba se registra: **método o formulario, cuenta utilizada, estado esperado, estado obtenido y verificación posterior de los datos.** Las capturas usan datos ficticios y **ocultan** contraseñas, tokens, cookies y URI privadas.
 
-| Evidencia                                          | Método / formulario             | Cuenta                        | Esperado                                            | Obtenido  | Verificación posterior | Captura              |
-| -------------------------------------------------- | ------------------------------- | ----------------------------- | --------------------------------------------------- | --------- | ---------------------- | -------------------- |
-| Consulta sin login (texto, filtro, orden, páginas) | `GET /api/reservas` y web       | Ninguna                       | Todo funciona                                       | COMPLETAR | COMPLETAR              | `capturas/01-...png` |
-| Alta web                                           | Formulario web                  | Cuenta 1                      | Dueño asignado desde la sesión                      | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Alta API                                           | `POST /api/reservas`            | Cuenta 1                      | `201`, dueño asignado desde la sesión               | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Operaciones propias                                | PUT / PATCH / DELETE y POST web | Cuenta 1                      | Permitidas                                          | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Operaciones ajenas                                 | PUT / PATCH / DELETE y POST web | Cuenta 2                      | Todas rechazadas (`403`)                            | COMPLETAR | Datos sin cambios      | COMPLETAR            |
-| URL directa de edición ajena                       | `GET /reservas/:id/editar`      | Cuenta 2                      | `403` aunque el botón no exista                     | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Token ausente                                      | Escritura sin token             | Cuenta 1                      | `403`, sin escritura                                | COMPLETAR | Datos sin cambios      | COMPLETAR            |
-| Token anterior al login                            | Escritura con token previo      | Cuenta 1                      | `403`, sin escritura                                | COMPLETAR | Datos sin cambios      | COMPLETAR            |
-| Consulta privada del autor                         | `GET /api/reservas/:id/autor`   | Dueño / otra cuenta / anónimo | `200` / `403` / `401`, sin hash                     | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Cinco fallos y sexto intento                       | Login web y API                 | —                             | `401` ×5 y luego `429` en ambas entradas            | COMPLETAR | COMPLETAR              | COMPLETAR            |
-| Cabeceras y páginas                                | Respuesta HTTP + navegador      | —                             | Helmet presente; recursos y formularios funcionales | COMPLETAR | COMPLETAR              | COMPLETAR            |
+| Evidencia                                          | Método / formulario             | Cuenta                        | Esperado                                            | Obtenido | Verificación posterior | Captura              |
+| -------------------------------------------------- | ------------------------------- | ----------------------------- | --------------------------------------------------- | -------- | ---------------------- | -------------------- |
+| Consulta sin login (texto, filtro, orden, páginas) | `GET /api/reservas` y web       | Ninguna                       | Todo funciona                                       |          |                        | `capturas/01-...png` |
+| Alta web                                           | Formulario web                  | Cuenta 1                      | Dueño asignado desde la sesión                      |          |                        |                      |
+| Alta API                                           | `POST /api/reservas`            | Cuenta 1                      | `201`, dueño asignado desde la sesión               |          |                        |                      |
+| Operaciones propias                                | PUT / PATCH / DELETE y POST web | Cuenta 1                      | Permitidas                                          |          |                        |                      |
+| Operaciones ajenas                                 | PUT / PATCH / DELETE y POST web | Cuenta 2                      | Todas rechazadas (`403`)                            |          | Datos sin cambios      |                      |
+| URL directa de edición ajena                       | `GET /reservas/:id/editar`      | Cuenta 2                      | `403` aunque el botón no exista                     |          |                        |                      |
+| Token ausente                                      | Escritura sin token             | Cuenta 1                      | `403`, sin escritura                                |          | Datos sin cambios      |                      |
+| Token anterior al login                            | Escritura con token previo      | Cuenta 1                      | `403`, sin escritura                                |          | Datos sin cambios      |                      |
+| Consulta privada del autor                         | `GET /api/reservas/:id/autor`   | Dueño / otra cuenta / anónimo | `200` / `403` / `401`, sin hash                     |          |                        |                      |
+| Cinco fallos y sexto intento                       | Login web y API                 | —                             | `401` ×5 y luego `429` en ambas entradas            |          |                        |                      |
+| Cabeceras y páginas                                | Respuesta HTTP + navegador      | —                             | Helmet presente; recursos y formularios funcionales |          |                        |                      |
 
 ---
 
