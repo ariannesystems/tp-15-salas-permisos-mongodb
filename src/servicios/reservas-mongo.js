@@ -6,7 +6,7 @@ function representarReserva(documento) {
     id: documento._id.toString(),
     propietario: documento.propietario?.toString() ?? null,
     estudiante: documento.estudiante,
-    email: documento.email,
+    //email: documento.email,
     sala: documento.sala,
     fecha: documento.fecha,
     turno: documento.turno,

@@ -1,3 +1,5 @@
+const { esFechaValida } = require("../servicios/validar-fecha");
+
 function prepararAreaReservas(req, res, next) {
   res.locals.seccion = "Reservas de salas de estudio";
   next();
@@ -28,7 +30,8 @@ function validarReservas(req, res, next) {
     !email ||
     !emailRegex.test(email) ||
     !salasPermitidas.includes(sala) ||
-    !fecha ||
+    //!fecha ||
+    !esFechaValida(fecha) ||
     !turnos.includes(turno) ||
     !Number.isInteger(personas) ||
     personas < 1 ||

@@ -1,5 +1,6 @@
 const { URLSearchParams } = require("node:url");
 const { leerCriterios } = require("../servicios/criterios-reservas");
+const { esFechaValida } = require("../servicios/validar-fecha");
 function crearControladorReservas(servicio) {
   const SALAS = ["Sala Norte", "Sala Sur", "Sala Multimedia"];
   const TURNOS = ["Mañana", "Tarde", "Noche"];
@@ -85,7 +86,7 @@ function crearControladorReservas(servicio) {
       titulo: "Editar reserva",
       error: null,
       id: reserva.id,
-      valores: { ...reserva },
+      valores: { ...reserva, email: documento.email },
     });
   }
 
@@ -130,7 +131,8 @@ function crearControladorReservas(servicio) {
       !valores.estudiante.trim() ||
       !valores.email.trim().includes("@") ||
       !SALAS.includes(valores.sala) ||
-      !valores.fecha.trim() ||
+      //!valores.fecha.trim() ||
+      !esFechaValida(valores.fecha) ||
       !TURNOS.includes(valores.turno) ||
       !Number.isInteger(personas) ||
       personas < 1 ||
@@ -213,7 +215,11 @@ function crearControladorReservas(servicio) {
     }
     res.locals.formularioParcial = { id: reserva.id, valores };
     const cambios = { estado: valores.estado };
-    const actualizado = await servicio.actualizar(reserva.id, cambios);
+    const actualizado = await servicio.actualizar(
+      reserva.id,
+      cambios,
+      req.session.usuario.id,
+    );
     if (!actualizado) {
       return res.status(404).render("no-encontrado", {
         titulo: "Recurso no encontrado",
@@ -270,13 +276,21 @@ function crearControladorReservas(servicio) {
   }
 
   async function listarApi(req, res) {
-    const permitidos = ["sala", "orden"];
+    const permitidos = ["q", "sala", "orden", "limite", "pagina"];
     for (const campo of Object.keys(req.query)) {
       if (!permitidos.includes(campo)) {
         return res.status(400).json({ error: "Parámetro no permitido." });
       }
     }
-    const sala = req.query.sala;
+
+    const { q, sala, orden, limite, pagina } = req.query;
+
+    if (q !== undefined && typeof q !== "string") {
+      return res
+        .status(400)
+        .json({ error: "El texto de búsqueda no es válido." });
+    }
+    //const sala = req.query.sala;
     if (sala !== undefined) {
       if (typeof sala !== "string" || sala.trim() === "") {
         return res
@@ -284,7 +298,7 @@ function crearControladorReservas(servicio) {
           .json({ error: "El texto de sala debe tener contenido." });
       }
     }
-    let orden = "estudiante";
+    /*let orden = "estudiante";
     if (req.query.orden !== undefined) {
       orden = req.query.orden;
       if (
@@ -294,10 +308,35 @@ function crearControladorReservas(servicio) {
       ) {
         return res.status(400).json({ error: "Orden no permitido." });
       }
+    }*/
+
+    if (orden !== undefined) {
+      if (
+        orden !== "estudiante" &&
+        orden !== "personas-asc" &&
+        orden !== "personas-desc"
+      ) {
+        return res.status(400).json({ error: "Orden no permitido." });
+      }
     }
 
-    const resultado = await servicio.consultar(sala, orden);
+    for (const [nombre, valor] of [
+      ["limite", limite],
+      ["pagina", pagina],
+    ]) {
+      if (valor !== undefined && !/^[1-9]\d*$/.test(String(valor))) {
+        return res.status(400).json({
+          error: `El valor de ${nombre} debe ser un entero positivo.`,
+        });
+      }
+    }
+
+    const criterios = leerCriterios(req.query);
+    const resultado = await servicio.buscar(criterios);
     res.json(resultado);
+
+    //const resultado = await servicio.consultar(sala, orden);
+    //res.json(resultado);
   }
 
   async function obtenerApi(req, res) {
